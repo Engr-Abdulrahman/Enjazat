@@ -3,38 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>سكني للمقاولات | منجزات مايو - أغسطس 2026</title>
-  <!-- استيراد خط IBM Plex Sans Arabic من Google Fonts -->
+  <title>سكني للمقاولات | منجزات مايو - نوفمبر 2026</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 400'%3E%3Crect width='350' height='400' fill='%230a0e1a' rx='30'/%3E%3Cpath d='M70 260 L118 230 L118 340 L70 340 Z' fill='%23ffffff'/%3E%3Cpath d='M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z' fill='%23ffffff'/%3E%3Cpath d='M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z' fill='%23ffffff'/%3E%3Cpath d='M274 248 L292 266 L292 340 L274 340 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
+    :root {
+      --bg-1: #03050a;
+      --bg-2: #070a14;
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --text: #eef3fb;
+      --text-dim: #a8b6cc;
+      --text-faint: #7a8aa3;
+      --accent-1: #38bdf8;
+      --accent-2: #a78bfa;
+      --accent-3: #6ee7b7;
+      --gold: #fbbf24;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
       font-family: 'IBM Plex Sans Arabic', 'Segoe UI', 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
+    html, body { height: 100%; }
+
     body {
-      background: radial-gradient(circle at 10% 20%, #050f0b, #010302);
+      background: var(--bg-1);
       min-height: 100vh;
       padding: 1rem;
-      color: #eef5f0;
+      color: var(--text);
       font-size: 18px;
+      line-height: 1.5;
+      position: relative;
+      overflow-x: hidden;
+      direction: rtl;
+    }
+
+    /* ===== خلفية Aurora ===== */
+    .bg-aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 8%, #0a1322 0%, transparent 42%),
+        radial-gradient(circle at 82% 92%, #130c24 0%, transparent 42%),
+        radial-gradient(circle at 50% 50%, #060a14 0%, transparent 70%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+    }
+    .bg-aurora::before,
+    .bg-aurora::after {
+      content: '';
+      position: absolute;
+      width: 58vmax;
+      height: 58vmax;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.12;
+      animation: floatBlob 22s ease-in-out infinite alternate;
+    }
+    .bg-aurora::before {
+      background: radial-gradient(circle, #1a4275, transparent 60%);
+      top: -20vmax; right: -15vmax;
+    }
+    .bg-aurora::after {
+      background: radial-gradient(circle, #3d2566, transparent 60%);
+      bottom: -25vmax; left: -15vmax;
+      animation-delay: -8s;
+      opacity: 0.10;
+    }
+    @keyframes floatBlob {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(-4vmax, 3vmax) scale(1.06); }
+      100% { transform: translate(3vmax, -2vmax) scale(0.96); }
     }
 
     .container {
       max-width: 1400px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
 
+    /* ===== الهيدر الزجاجي ===== */
     .glass-header {
-      background: rgba(5, 15, 10, 0.85);
-      backdrop-filter: blur(10px);
+      position: relative;
+      background: rgba(4, 7, 14, 0.7);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-radius: 1rem;
-      padding: 0.8rem 1.2rem;
+      padding: 0.9rem 1.3rem;
       margin-bottom: 1.5rem;
-      border: 1px solid rgba(80, 200, 120, 0.25);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+    .glass-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56,189,248,0.45), rgba(167,139,250,0.45), transparent);
+    }
+    .glass-header::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 30% 0%, rgba(56,189,248,0.06), transparent 60%);
+      pointer-events: none;
     }
 
     .header-content {
@@ -43,74 +127,122 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 0.5rem;
+      position: relative;
+      z-index: 1;
     }
 
-    .brand h1 {
-      font-size: 1.8rem;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand .logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(56,189,248,0.22), rgba(167,139,250,0.12));
+      border: 1px solid rgba(56,189,248,0.35);
+      box-shadow: 0 0 0 1px rgba(167,139,250,0.15), inset 0 1px 0 rgba(255,255,255,0.12);
+      flex-shrink: 0;
+    }
+    .brand .logo-wrap svg {
+      width: 27px;
+      height: auto;
+    }
+    .brand .logo-wrap svg path {
+      fill: url(#logoGrad);
+    }
+
+    .brand-text-wrap h1 {
+      font-size: 1.6rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #C0FFD0, #6feb9e);
-      background-clip: text;
+      background: linear-gradient(90deg, #7dd3fc, #c4b5fd 55%, #6ee7b7);
       -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
       color: transparent;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.3px;
+      line-height: 1.25;
     }
-
-    .brand p {
-      font-size: 0.9rem;
-      color: #b9e6cd;
-      margin-top: 2px;
+    .brand-text-wrap p {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-top: 3px;
       display: flex;
       align-items: center;
       gap: 6px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .team-badge {
-      background: rgba(10, 30, 20, 0.9);
+      background: linear-gradient(145deg, rgba(56,189,248,0.14), rgba(167,139,250,0.10));
       border-radius: 2rem;
-      padding: 0.3rem 1rem;
+      padding: 0.45rem 1.1rem;
       backdrop-filter: blur(4px);
       font-size: 0.9rem;
-      font-weight: 600;
-      border-right: 2px solid #2ecc71;
+      font-weight: 700;
+      border: 1px solid rgba(56,189,248,0.30);
+      color: #7dd3fc;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      white-space: nowrap;
     }
 
+    /* ===== صف الإحصائيات ===== */
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 1rem;
       margin-bottom: 1.5rem;
     }
 
     .stat-card {
-      background: rgba(3, 12, 8, 0.92);
-      backdrop-filter: blur(8px);
-      border-radius: 0.6rem;
+      position: relative;
+      background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 1rem;
       padding: 1rem 1.2rem;
-      border: 1px solid rgba(70, 210, 130, 0.25);
-      transition: transform 0.2s ease, background 0.2s;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.28s cubic-bezier(.2,.8,.2,1), border-color 0.28s, background 0.28s, box-shadow 0.28s;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.05);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      overflow: hidden;
     }
-
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent-1), var(--accent-2), transparent);
+      opacity: 0.55;
+      transition: opacity 0.3s ease;
+    }
     .stat-card:hover {
-      transform: translateY(-3px);
-      background: rgba(10, 35, 25, 0.95);
-      border-color: rgba(80, 220, 130, 0.6);
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(56,189,248,0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(56,189,248,0.18), inset 0 1px 0 rgba(255,255,255,0.08);
     }
+    .stat-card:hover::before { opacity: 1; }
 
     .stat-info {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      position: relative;
+      z-index: 1;
     }
 
     .stat-label {
-      font-size: 1rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: #c0f0d4;
+      color: var(--text-dim);
       letter-spacing: 0.2px;
       margin-bottom: 6px;
       display: flex;
@@ -119,17 +251,25 @@
     }
 
     .stat-value {
-      font-size: 2.5rem;
+      font-size: 2.1rem;
       font-weight: 800;
-      color: #6ef0a3;
+      background: linear-gradient(90deg, #7dd3fc, #c4b5fd 60%, #6ee7b7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
       line-height: 1.1;
     }
 
     .stat-icon {
-      font-size: 2.5rem;
+      font-size: 2.1rem;
       opacity: 0.85;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 10px rgba(56,189,248,0.25));
     }
 
+    /* ===== شبكة الإنجازات ===== */
     .achievements-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
@@ -137,43 +277,78 @@
       margin-top: 0.5rem;
     }
 
-    .achievement-card {
-      background: rgba(2, 10, 6, 0.95);
-      backdrop-filter: blur(8px);
-      border-radius: 0.6rem;
-      padding: 1rem;
-      transition: all 0.25s ease;
-      border: 2px solid rgba(70, 200, 120, 0.2);
-      box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.7);
+    /* ===== عنوان القسم ===== */
+    .section-title {
+      grid-column: 1 / -1;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      padding: 1rem 0 0.4rem;
+      margin-top: 0.5rem;
       position: relative;
-      overflow: hidden;
+    }
+    .section-title::before,
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56,189,248,0.5), transparent);
+    }
+    .section-title .section-icon {
+      font-size: 1.5rem;
+      filter: drop-shadow(0 0 8px rgba(56,189,248,0.3));
     }
 
+    .achievement-card {
+      --c: #38bdf8;
+      --c-rgb: 56, 189, 248;
+      position: relative;
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 1rem;
+      padding: 1rem 1rem 1rem;
+      transition: transform 0.28s cubic-bezier(.2,.8,.2,1), border-color 0.28s, box-shadow 0.28s, background 0.28s;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255,255,255,0.05) inset, 0 -1px 0 rgba(0,0,0,0.45) inset;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    /* توهج علوي بلون البطاقة */
     .achievement-card::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 100%;
-      width: 100%;
-      background: radial-gradient(circle at 30% 10%, rgba(80, 220, 130, 0.03), transparent 70%);
+      top: 0; right: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--c), transparent);
+      opacity: 0.55;
+      transition: opacity 0.3s ease;
+      z-index: 2;
+    }
+    /* هالة داخلية بلون البطاقة */
+    .achievement-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(var(--c-rgb), 0.16), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
       pointer-events: none;
       z-index: 0;
     }
-
-    .achievement-card:hover::before {
-      background: radial-gradient(circle at 40% 20%, rgba(100, 240, 150, 0.05), transparent 80%);
-    }
-
     .achievement-card:hover {
-      transform: translateY(-3px);
-      background: rgba(4, 18, 12, 0.98);
-      border-color: #2ecc71;
-      box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.8);
+      transform: translateY(-6px);
+      border-color: rgba(var(--c-rgb), 0.45);
+      background: rgba(255, 255, 255, 0.075);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(var(--c-rgb), 0.18), 0 1px 0 rgba(255,255,255,0.08) inset, 0 -1px 0 rgba(0,0,0,0.45) inset;
     }
+    .achievement-card:hover::before { opacity: 1; }
+    .achievement-card:hover::after { opacity: 1; }
 
     .card-header {
       display: flex;
@@ -186,27 +361,42 @@
     }
 
     .emoji-badge {
-      font-size: 2.2rem;
-      display: inline-block;
-      background: rgba(0, 0, 0, 0.5);
-      border-radius: 1rem;
-      padding: 0.1rem 0.5rem;
+      font-size: 1.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      padding: 0;
       line-height: 1;
+      background: radial-gradient(circle at 30% 25%, rgba(var(--c-rgb), 0.24), rgba(var(--c-rgb), 0.05));
+      border: 1px solid rgba(var(--c-rgb), 0.30);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 4px 14px rgba(0,0,0,0.3);
+      transition: transform 0.32s cubic-bezier(.2,.8,.2,1), border-color 0.3s ease, box-shadow 0.3s ease;
+      flex-shrink: 0;
+    }
+    .achievement-card:hover .emoji-badge {
+      transform: scale(1.07);
+      border-color: rgba(var(--c-rgb), 0.55);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 6px 20px rgba(var(--c-rgb), 0.25);
     }
 
     .card-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #FFD966;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
       line-height: 1.4;
       flex: 1;
       text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 1;
     }
 
     .card-desc {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
-      color: #c8e8d8;
+      color: var(--text-dim);
       margin: 8px 0 12px;
       line-height: 1.8;
       text-align: justify;
@@ -214,17 +404,19 @@
       z-index: 1;
     }
 
+    /* ===== جدول الساعات (7 أشهر) ===== */
     .hours-table {
-      background: rgba(46, 204, 113, 0.06);
-      border-radius: 0.5rem;
-      padding: 0.5rem 0.8rem;
+      background: rgba(255, 255, 255, 0.035);
+      border-radius: 0.6rem;
+      padding: 0.5rem 0.6rem;
       margin: 6px 0 10px;
-      border: 1px solid rgba(70, 200, 120, 0.1);
+      border: 1px solid rgba(255,255,255,0.07);
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.3rem;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.25rem;
+      backdrop-filter: blur(4px);
     }
 
     .hours-item {
@@ -232,35 +424,38 @@
       flex-direction: column;
       align-items: center;
       font-size: 0.8rem;
-      color: #98e8b8;
+      color: var(--text-dim);
     }
 
     .hours-item .month {
       font-weight: 600;
-      color: #b9e6cd;
-      font-size: 0.7rem;
+      color: var(--text-faint);
+      font-size: 0.62rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
     }
 
     .hours-item .value {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #6ef0a3;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--c);
+      text-shadow: 0 0 14px rgba(var(--c-rgb), 0.35);
     }
 
     .hours-item .value.zero {
-      color: #4a6b5a;
+      color: #4a5568;
       font-weight: 400;
+      text-shadow: none;
     }
 
+    /* ===== شارة إجمالي الساعات ===== */
     .total-hours-badge {
-      background: rgba(46, 204, 113, 0.12);
-      border-right: 2px solid #2ecc71;
-      padding: 0.3rem 0.7rem;
+      background: rgba(var(--c-rgb), 0.10);
+      border-right: 2px solid var(--c);
+      padding: 0.35rem 0.8rem;
       font-size: 0.9rem;
-      font-weight: 600;
-      color: #98e8b8;
+      font-weight: 700;
+      color: var(--text);
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -269,15 +464,19 @@
       width: fit-content;
       position: relative;
       z-index: 1;
+      border-radius: 0 0.4rem 0.4rem 0;
+      backdrop-filter: blur(4px);
     }
 
+    /* ===== زر الرابط ===== */
     .link-button {
-      margin-top: 10px;
+      margin-top: auto;
       position: relative;
       z-index: 1;
       display: flex;
       justify-content: center;
       width: 100%;
+      padding-top: 8px;
     }
 
     .btn-open-link {
@@ -285,11 +484,11 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: linear-gradient(135deg, rgba(46, 204, 113, 0.12), rgba(39, 174, 96, 0.2));
-      border: 1px solid rgba(46, 204, 113, 0.4);
+      background: linear-gradient(135deg, rgba(var(--c-rgb), 0.14), rgba(var(--c-rgb), 0.22));
+      border: 1px solid rgba(var(--c-rgb), 0.40);
       border-radius: 2rem;
       padding: 0.7rem 1.2rem;
-      color: #6ef0a3;
+      color: var(--c);
       font-weight: 700;
       font-size: 1rem;
       cursor: pointer;
@@ -297,46 +496,55 @@
       text-decoration: none;
       width: 100%;
       backdrop-filter: blur(4px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+      font-family: inherit;
     }
 
     .btn-open-link:hover {
-      background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(39, 174, 96, 0.35));
-      border-color: #2ecc71;
+      background: linear-gradient(135deg, rgba(var(--c-rgb), 0.24), rgba(var(--c-rgb), 0.38));
+      border-color: var(--c);
       color: #ffffff;
       transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(var(--c-rgb), 0.22), inset 0 1px 0 rgba(255,255,255,0.10);
     }
 
     .btn-open-link.disabled {
       opacity: 0.4;
       cursor: not-allowed;
-      background: rgba(60, 60, 60, 0.15);
-      border-color: rgba(80, 80, 80, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.10);
+      color: var(--text-faint);
     }
 
     .btn-open-link.disabled:hover {
       transform: none;
-      background: rgba(60, 60, 60, 0.15);
-      color: #6ef0a3;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-faint);
+      box-shadow: none;
     }
 
     .empty-state {
       text-align: center;
       padding: 2rem;
-      background: rgba(2, 10, 6, 0.9);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
       border-radius: 1rem;
       font-size: 1.1rem;
       font-weight: 500;
       grid-column: 1 / -1;
+      color: var(--text-dim);
     }
 
     footer {
       margin-top: 2rem;
       text-align: center;
       font-size: 0.85rem;
-      font-weight: 500;
-      opacity: 0.5;
+      font-weight: 600;
+      color: var(--text-faint);
+      padding-bottom: 1rem;
     }
 
+    /* ===== استجابة الشاشات الصغيرة ===== */
     @media (max-width: 640px) {
       body {
         padding: 0.6rem;
@@ -345,33 +553,47 @@
       .glass-header {
         padding: 0.8rem;
       }
-      .brand h1 {
-        font-size: 1.4rem;
+      .brand .logo-wrap {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
       }
-      .brand p {
-        font-size: 0.8rem;
+      .brand .logo-wrap svg {
+        width: 23px;
+      }
+      .brand-text-wrap h1 {
+        font-size: 1.25rem;
+      }
+      .brand-text-wrap p {
+        font-size: 0.75rem;
+      }
+      .team-badge {
+        font-size: 0.78rem;
+        padding: 0.35rem 0.85rem;
       }
       .stat-card {
         padding: 0.8rem;
       }
       .stat-value {
-        font-size: 2rem;
+        font-size: 1.9rem;
       }
       .stat-icon {
-        font-size: 2rem;
+        font-size: 1.9rem;
       }
       .achievement-card {
         padding: 0.8rem;
       }
       .card-title {
-        font-size: 1.1rem;
+        font-size: 1.05rem;
       }
       .card-desc {
-        font-size: 0.9rem;
+        font-size: 0.88rem;
         line-height: 1.7;
       }
       .emoji-badge {
-        font-size: 1.8rem;
+        font-size: 1.5rem;
+        width: 46px;
+        height: 46px;
       }
       .achievements-grid {
         grid-template-columns: 1fr;
@@ -382,29 +604,61 @@
         font-size: 0.9rem;
       }
       .hours-table {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.5rem;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.3rem;
       }
-      .team-badge {
-        font-size: 0.8rem;
+      .hours-item .value {
+        font-size: 0.95rem;
       }
+      .hours-item .month {
+        font-size: 0.6rem;
+      }
+      .section-title {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-aurora::before, .bg-aurora::after { animation: none; }
+      .achievement-card, .achievement-card .emoji-badge, .stat-card, .btn-open-link { transition: none; }
     }
   </style>
 </head>
 <body>
+
+<div class="bg-aurora"></div>
+
 <div class="container">
+  <!-- ===== الهيدر ===== -->
   <div class="glass-header">
     <div class="header-content">
       <div class="brand">
-        <h1>🏗 سكني للمقاولات</h1>
-        <p>🏆 لوحة المنجزات | م. عبدالرحمن</p>
+        <div class="logo-wrap">
+          <svg viewBox="60 60 250 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7dd3fc" />
+                <stop offset="100%" stop-color="#c4b5fd" />
+              </linearGradient>
+            </defs>
+            <path d="M70 260 L118 230 L118 340 L70 340 Z" />
+            <path d="M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z" />
+            <path d="M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z" />
+            <path d="M274 248 L292 266 L292 340 L274 340 Z" />
+          </svg>
+        </div>
+        <div class="brand-text-wrap">
+          <h1>🏗 سكني للمقاولات</h1>
+          <p>🏆 لوحة المنجزات | م. عبدالرحمن</p>
+        </div>
       </div>
       <div class="team-badge">
-        ⚡ إنجازات مايو - أغسطس 2026
+        ⚡ إنجازات مايو - نوفمبر 2026
       </div>
     </div>
   </div>
 
+  <!-- ===== الإحصائيات ===== -->
   <div class="stats-row" id="statsContainer">
     <div class="stat-card">
       <div class="stat-info">
@@ -415,10 +669,17 @@
     </div>
     <div class="stat-card">
       <div class="stat-info">
-        <div class="stat-label">📋 عدد الإنجازات</div>
-        <div class="stat-value" id="totalCount">0</div>
+        <div class="stat-label">🔄 منجزات دورية</div>
+        <div class="stat-value" id="totalRoutine">0</div>
       </div>
-      <div class="stat-icon">🏆</div>
+      <div class="stat-icon">🔄</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-info">
+        <div class="stat-label">💻 منجزات تطويرية</div>
+        <div class="stat-value" id="totalDev">0</div>
+      </div>
+      <div class="stat-icon">💻</div>
     </div>
     <div class="stat-card">
       <div class="stat-info">
@@ -429,105 +690,272 @@
     </div>
   </div>
 
+  <!-- ===== شبكة الإنجازات ===== -->
   <div id="achievementsGrid" class="achievements-grid"></div>
+
   <footer>💎 شركة سكني للمقاولات | تصميم وتطوير م. عبدالرحمن</footer>
 </div>
 
 <script>
   // =============================================================
-  // البيانات - مع تفصيل الساعات لكل شهر
+  // البيانات - 7 أشهر (مايو → نوفمبر) + تقسيم دوري/تطوير
   // =============================================================
-  let achievementsData = [
+  const MONTHS = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+  const MONTH_LABELS = ['مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر'];
+
+  const achievementsData = [
+    // ==================== منجزات دورية ====================
     {
       id: "ach1",
-      title: "تطوير تطبيق الإيجارات السحابي الجديد",
-      description: "الحمدلله تطبيق جديد سحابي بالكامل، يعمل على كل الأجهزة، ويوفر إمكانيات متقدمة في متابعة الإيجارات والمستأجرين أولا بأول، كان أغلب العمل عليه في مايو، وتمت إضافة قسم إحصائيات العمائر على حدة في يوليو.",
-      hoursMonths: { May: 35, Jun: 0, Jul: 10, Aug: 0 },
-      link: "https://engr-abdulrahman.github.io/Eyjar_App/",
-      emoji: "💻"
+      type: "دوري",
+      title: "التحديث المستمر للإيجارات",
+      description: "الحمد لله البيانات يتم تحديثها بشكل دوري، لمحاولة ضمان بيانات موثوقة يمكن الاعتماد عليها.",
+      hoursMonths: { May: 25, Jun: 15, Jul: 10, Aug: 10, Sep: 7, Oct: 5, Nov: 7 },
+      link: null,
+      emoji: "🔄",
+      color: "#6ee7b7"
     },
     {
       id: "ach2",
-      title: "التحديث المستمر للإيجارات",
-      description: "الحمد لله البيانات يتم تحديثها بشكل مستمر، لضمان بيانات موثوقة يمكن الاعتماد عليها.",
-      hoursMonths: { May: 25, Jun: 15, Jul: 10, Aug: 10 },
+      type: "دوري",
+      title: "تحديث تحويلات فيلا23",
+      description: "رفع ملفات التحويلات البنكية لمشروع فيلا23 على صفحة التطبيق الخاصة به بشكل دوري، مع تحديث بياناتها من محادثة (حسابات فيلا23)، خلال شهري يوليو وأغسطس.",
+      hoursMonths: { May: 0, Jun: 0, Jul: 7, Aug: 7, Sep: 4, Oct: 0, Nov: 2 },
       link: null,
-      emoji: "🔄"
+      emoji: "♻️",
+      color: "#f472b6"
     },
     {
       id: "ach3",
-      title: "تصميم بروشور صرح قباء التجاري",
-      description: "إعداد عرض تقديمي تفاعلي لمشروع صرح قباء، بتقنية HTML و CSS، في شهر مايو.",
-      hoursMonths: { May: 15, Jun: 0, Jul: 0, Aug: 0 },
-      link: "https://engr-abdulrahman.github.io/Works/",
-      emoji: "🏬"
+      type: "دوري",
+      title: "مساعدات إدارية ومكتبية",
+      description: "مثل تجهيز بيانات ناجز والمياه، وجمع بيانات المكاتب الهندسية من موقع الأمانة. وكذلك بعض التصميمات مثل (ورقة عدم رمي المناديل)، وخطاب الباص وتعهدات الكاتلات، وصورة ستوري للفندق، ومثل تصميم صفحة سياسات الفندق أواخر يوليو، وغيرها، خلال الأشهر من مايو لـ نوفمبر.",
+      hoursMonths: { May: 5, Jun: 0, Jul: 8, Aug: 7, Sep: 0, Oct: 0, Nov: 3 },
+      link: null,
+      emoji: "📋",
+      color: "#22d3ee"
     },
     {
       id: "ach4",
-      title: "تصميم تطبيق ماليات فيلا 23",
-      description: "عرض تحويلات فيلا 23 البنكية بشكل تفاعلي، مع الربط بملفات pdf للتحويلات البنكية (مايو)، ثم بعض التحسينات البرمجية عليه في يوليو.",
-      hoursMonths: { May: 7, Jun: 0, Jul: 4, Aug: 0 },
-      link: "https://engr-abdulrahman.github.io/Villa_23_Expenses/",
-      emoji: "💳"
+      type: "دوري",
+      title: "العمل على بوكينج",
+      description: "الرد على الأسئلة المتراكمة على حساب الفندق على بوكينج، وعددها 168 سؤال، رديت على 90 سؤال منها، كان ذلك خلال شهر يوليو.",
+      hoursMonths: { May: 0, Jun: 0, Jul: 7, Aug: 0, Sep: 0, Oct: 0, Nov: 0 },
+      link: null,
+      emoji: "✋🏻",
+      color: "#f97316"
     },
     {
       id: "ach5",
-      title: "تحديث تحويلات فيلا23",
-      description: "رفع ملفات التحويلات البنكية لمشروع فيلا23 على صفحة التطبيق الخاصة به بشكل دوري، مع تحديث بياناتها من محادثة (حسابات فيلا23)، خلال شهري يوليو وأغسطس.",
-      hoursMonths: { May: 0, Jun: 0, Jul: 7, Aug: 7 },
+      type: "دوري",
+      title: "متابعة المخالفات - منصة بلدي",
+      description: "المتابعة الدورية لمخالفات الأمانة، وتقديم طلبات الاعتراضات عليها، [بدءاً من سبتمبر] بالتنسيق مع م. سعود",
+      hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 3, Oct: 14, Nov: 7 },
       link: null,
-      emoji: "♻️"
+      emoji: "⚠️",
+      color: "#fb7185"
     },
+
+    // ==================== منجزات تطويرية ====================
     {
       id: "ach6",
-      title: "مساعدات إدارية ومكتبية",
-      description: "مثل تجهيز بيانات ناجز والمياه، وجمع بيانات المكاتب الهندسية من موقع الأمانة. وكذلك بعض التصميمات مثل (ورقة عدم رمي المناديل)، وخطاب الباص وتعهدات الكاتلات، وصورة ستوري للفندق، وغيرها، خلال الأشهر من مايو لـ أغسطس.",
-      hoursMonths: { May: 5, Jun: 0, Jul: 5, Aug: 7 },
-      link: null,
-      emoji: "📋"
+      type: "تطوير",
+      title: "تطوير تطبيق الإيجارات السحابي الجديد",
+      description: "الحمدلله تطبيق جديد سحابي بالكامل، يعمل على كل الأجهزة، ويوفر إمكانيات متقدمة في متابعة الإيجارات والمستأجرين أولا بأول، كان أغلب العمل عليه في مايو، وتمت إضافة قسم إحصائيات العمائر على حدة في يوليو.. وفي نوفمبر قمت بتحسينات في الواجهات والأداء، وتحسينات في معالجة البيانات.",
+      hoursMonths: { May: 35, Jun: 0, Jul: 10, Aug: 0, Sep: 0, Oct: 0, Nov: 4 },
+      link: "https://engr.github.io/Eyjar_App/",
+      emoji: "💻",
+      color: "#38bdf8"
     },
     {
       id: "ach7",
-      title: "تصميم لوحة سياسات الفندق",
-      description: "تصميم صفحة PDF لسياسات الفندق، 27 يوليو.",
-      hoursMonths: { May: 0, Jun: 0, Jul: 3, Aug: 0 },
-      link: null,
-      emoji: "📜"
+      type: "تطوير",
+      title: "تصميم بروشور صرح قباء التجاري",
+      description: "إعداد عرض تقديمي تفاعلي لمشروع صرح قباء، بتقنية HTML و CSS، في شهر مايو.",
+      hoursMonths: { May: 15, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 0 },
+      link: "https://engr.github.io/Works/",
+      emoji: "🏬",
+      color: "#fbbf24"
     },
     {
       id: "ach8",
-      title: "العمل على بوكينج",
-      description: "الرد على الأسئلة المتراكمة على حساب الفندق على بوكينج، وعددها 168 سؤال، كان ذلك خلال شهري يوليو وأغسطس.",
-      hoursMonths: { May: 0, Jun: 0, Jul: 10, Aug: 5 },
-      link: null,
-      emoji: "✋🏻"
+      type: "تطوير",
+      title: "تصميم تطبيق ماليات فيلا 23",
+      description: "عرض تحويلات فيلا 23 البنكية بشكل تفاعلي، مع الربط بملفات pdf للتحويلات البنكية (مايو)، ثم بعض التحسينات البرمجية عليه في يوليو.",
+      hoursMonths: { May: 7, Jun: 0, Jul: 4, Aug: 0, Sep: 0, Oct: 0, Nov: 0 },
+      link: "https://engr.github.io/Villa_23_Expenses/",
+      emoji: "💳",
+      color: "#a78bfa"
+    },
+    {
+      id: "ach9",
+      type: "تطوير",
+      title: "تطوير تطبيق متابعة مخالفات الأمانة",
+      description: "في بدايات أغسطس طورت تطبيق لمتابعة حالة الاعتراضات على مخالفات الأمانة.",
+      hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 7, Sep: 0, Oct: 0, Nov: 0 },
+      link: "https://engr.github.io/Building_Viol/",
+      emoji: "🏛️",
+      color: "#e879f9"
+    },
+    {
+      id: "ach10",
+      type: "تطوير",
+      title: "تطوير تطبيق الاستعلام عن الإيجارات",
+      description: "التطبيق قيد التطوير، سيكون بإذن الله منصة يستطيع كل مستأجر من خلالها رؤية بياناتهم، وحالة كل إيجار على حدة.",
+      hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 6 },
+      link: "https://engr.github.io/Eyjar_SAKANY/",
+      emoji: "🔍",
+      color: "#60a5fa"
+    },
+    {
+      id: "ach11",
+      type: "تطوير",
+      title: "تطوير تطبيق تحليل تقييمات الفندق",
+      description: "حيث يتم تحليل التعليقات الواردة على جوجل ماب، وعرضها بشكل تفاعلي، بحيث تساعد في متابعة التقييمات بشكل أسهل.. ومستقبلا سأضم موقع بوكينج للتطبيق.",
+      hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 4 },
+      link: "https://engr.github.io/HotelRevs/",
+      emoji: "⭐",
+      color: "#facc15"
+    },
+    {
+      id: "ach12",
+      type: "تطوير",
+      title: "تطوير تطبيق متابعة صيانة العمائر",
+      description: "بحيث يكون تطبيق عليه بيانات زيارات العمائر وملاحظاتها، بحيث تسهل متابعة حالة مرافق العمائر بشكل دوري.",
+      hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 5 },
+      link: "https://engr.github.io/Maint_Eval/",
+      emoji: "🔧",
+      color: "#fbbf24"
+    },
+    {
+      id: "ach13",
+      type: "تطوير",
+      title: "تطوير صفحة (تطبيقات سكني)",
+      description: "بحيث تكون صفحة تجمع كل التطبيقات والصفحات الخاصة بالفندق في مكان واحد.",
+      hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 3 },
+      link: "https://engr.github.io/Apps_Center/",
+      emoji: "🗂️",
+      color: "#818cf8"
+    },
+    {
+      id: "ach14",
+      type: "تطوير",
+      title: "تطوير عرض لشاشة الاستقبال",
+      description: "فكرة مقترحة لشاشة الاستقبال في الفندق، بحيث تعرض بث السنة النبوية ومواعيد الصلوات وكلمات ترحيبية بشكل أكثر تنسيقا.",
+      hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 3 },
+      link: "https://engr.github.io/Reception_Screen/",
+      emoji: "🖥️",
+      color: "#34d399"
+    },
+    {
+      id: "ach15",
+      type: "تطوير",
+      title: "تطوير نموذج مقترح لعرض السعر",
+      description: "نموذج مقترح لعرض السعر، وفي حال كونه مناسب، سيتم تحسينه مستقبلا ليضم معلومات أكثر وتفاصيل بخصوص عروض السعر المقدمة من الشركة.",
+      hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 2 },
+      link: "https://engr.github.io/Price_Offer/",
+      emoji: "📄",
+      color: "#94a3b8"
+    },
+    {
+      id: "ach16",
+      type: "تطوير",
+      title: "تطوير تطبيق لمتابعة المواعيد",
+      description: "وذلك لمتابعة مواعيد الرخص والسجلات والتواريخ ذات الأهمية.",
+      hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 3 },
+      link: "https://engr.github.io/Expiry_Dates/",
+      emoji: "📅",
+      color: "#c084fc"
     }
   ];
 
+  // =============================================================
+  // أدوات اللون
+  // =============================================================
+  function hexToRgb(hex) {
+    let h = hex.replace('#', '');
+    if (h.length === 3) h = h.split('').map(c => c + c).join('');
+    const num = parseInt(h, 16);
+    return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+  }
+
+  // =============================================================
   // تحديث الإحصائيات
+  // =============================================================
   function updateStatistics() {
-    const total = achievementsData.length;
-    document.getElementById('totalCount').innerText = total;
-    
+    const routineCount = achievementsData.filter(a => a.type === "دوري").length;
+    const devCount = achievementsData.filter(a => a.type === "تطوير").length;
+
     let totalHours = 0;
     let linksWithUrl = 0;
-    
+
     achievementsData.forEach(ach => {
-      // حساب إجمالي الساعات من مجموع الأشهر
       const monthHours = Object.values(ach.hoursMonths);
-      const totalAchHours = monthHours.reduce((sum, h) => sum + h, 0);
-      totalHours += totalAchHours;
-      
+      totalHours += monthHours.reduce((sum, h) => sum + h, 0);
       if (ach.link && ach.link.trim() !== "") {
         linksWithUrl++;
       }
     });
-    
+
     document.getElementById('totalHours').innerText = totalHours;
+    document.getElementById('totalRoutine').innerText = routineCount;
+    document.getElementById('totalDev').innerText = devCount;
     document.getElementById('linksCount').innerText = linksWithUrl;
   }
 
-  // عرض الإنجازات
+  // =============================================================
+  // بناء بطاقة إنجاز واحدة
+  // =============================================================
+  function buildCard(ach) {
+    const hasLink = ach.link && ach.link.trim() !== "";
+    const buttonClass = hasLink ? 'btn-open-link' : 'btn-open-link disabled';
+
+    const color = ach.color || '#38bdf8';
+    const colorRgb = hexToRgb(color);
+
+    const monthHours = Object.values(ach.hoursMonths);
+    const totalAchHours = monthHours.reduce((sum, h) => sum + h, 0);
+
+    let hoursHtml = '';
+    MONTHS.forEach((month, idx) => {
+      const value = ach.hoursMonths[month] || 0;
+      const displayValue = value === 0 ? '-' : value;
+      const zeroClass = value === 0 ? 'zero' : '';
+      hoursHtml += `
+        <div class="hours-item" title="${MONTH_LABELS[idx]}">
+          <span class="month">${month}</span>
+          <span class="value ${zeroClass}">${displayValue}</span>
+        </div>
+      `;
+    });
+
+    return `
+      <div class="achievement-card" style="--c:${color}; --c-rgb:${colorRgb};">
+        <div class="card-header">
+          <div class="emoji-badge">${escapeHtml(ach.emoji || '🏆')}</div>
+          <div class="card-title">${escapeHtml(ach.title)}</div>
+        </div>
+        <div class="card-desc">${escapeHtml(ach.description)}</div>
+        <div class="hours-table">
+          ${hoursHtml}
+        </div>
+        <div class="total-hours-badge">
+          📦 إجمالي الساعات: ${totalAchHours} ساعة
+        </div>
+        <div class="link-button">
+          <button class="${buttonClass}"
+                  data-link="${escapeHtml(ach.link || '')}"
+                  ${!hasLink ? 'disabled' : ''}>
+            🔗 ${hasLink ? 'فتح الرابط' : 'لا يوجد رابط'}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  // =============================================================
+  // عرض الإنجازات (مجمّعة حسب النوع)
+  // =============================================================
   function renderAchievements() {
     const grid = document.getElementById('achievementsGrid');
     if (!grid) return;
@@ -538,57 +966,23 @@
       return;
     }
 
-    let cardsHtml = '';
-    achievementsData.forEach((ach, index) => {
-      const hasLink = ach.link && ach.link.trim() !== "";
-      const buttonDisabled = !hasLink ? 'disabled' : '';
-      const buttonClass = !hasLink ? 'btn-open-link disabled' : 'btn-open-link';
-      
-      // حساب إجمالي ساعات هذا الإنجاز
-      const monthHours = Object.values(ach.hoursMonths);
-      const totalAchHours = monthHours.reduce((sum, h) => sum + h, 0);
-      
-      // بناء جدول الساعات بالأسماء الإنجليزية
-      const months = ['May', 'Jun', 'Jul', 'Aug'];
-      let hoursHtml = '';
-      months.forEach(month => {
-        const value = ach.hoursMonths[month] || 0;
-        const displayValue = value === 0 ? '-' : value;
-        const zeroClass = value === 0 ? 'zero' : '';
-        hoursHtml += `
-          <div class="hours-item">
-            <span class="month">${month}</span>
-            <span class="value ${zeroClass}">${displayValue}</span>
-          </div>
-        `;
-      });
-      
-      cardsHtml += `
-        <div class="achievement-card">
-          <div class="card-header">
-            <div class="emoji-badge">${escapeHtml(ach.emoji || '🏆')}</div>
-            <div class="card-title">${escapeHtml(ach.title)}</div>
-          </div>
-          <div class="card-desc">${escapeHtml(ach.description)}</div>
-          <div class="hours-table">
-            ${hoursHtml}
-          </div>
-          <div class="total-hours-badge">
-            📦 إجمالي الساعات: ${totalAchHours} ساعة
-          </div>
-          <div class="link-button">
-            <button class="${buttonClass}" 
-                    data-link="${escapeHtml(ach.link || '')}"
-                    ${!hasLink ? 'disabled' : ''}>
-              🔗 ${hasLink ? 'فتح الرابط' : 'لا يوجد رابط'}
-            </button>
-          </div>
-        </div>
-      `;
-    });
-    
-    grid.innerHTML = cardsHtml;
-    
+    const routine = achievementsData.filter(a => a.type === "دوري");
+    const dev = achievementsData.filter(a => a.type === "تطوير");
+
+    let html = '';
+
+    if (routine.length) {
+      html += `<div class="section-title"><span class="section-icon">🔄</span> المنجزات الدورية <span class="section-icon">🔄</span></div>`;
+      html += routine.map(buildCard).join('');
+    }
+
+    if (dev.length) {
+      html += `<div class="section-title"><span class="section-icon">💻</span> المنجزات التطويرية <span class="section-icon">💻</span></div>`;
+      html += dev.map(buildCard).join('');
+    }
+
+    grid.innerHTML = html;
+
     // إضافة حدث النقر للأزرار
     const buttons = grid.querySelectorAll('.btn-open-link');
     buttons.forEach(button => {
@@ -602,14 +996,16 @@
         });
       }
     });
-    
+
     updateStatistics();
   }
 
+  // =============================================================
   // دالة لتنظيف النص
+  // =============================================================
   function escapeHtml(str) {
     if (!str) return '';
-    return str
+    return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -617,7 +1013,9 @@
       .replace(/'/g, '&#39;');
   }
 
+  // =============================================================
   // بدء التشغيل
+  // =============================================================
   document.addEventListener('DOMContentLoaded', () => {
     renderAchievements();
   });
