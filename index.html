@@ -7,7 +7,8 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 400'%3E%3Crect width='350' height='400' fill='%230a0e1a' rx='30'/%3E%3Cpath d='M70 260 L118 230 L118 340 L70 340 Z' fill='%23ffffff'/%3E%3Cpath d='M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z' fill='%23ffffff'/%3E%3Cpath d='M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z' fill='%23ffffff'/%3E%3Cpath d='M274 248 L292 266 L292 340 L274 340 Z' fill='%23ffffff'/%3E%3C/svg%3E">
 
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- تحميل 3 أوزان فقط لتقليل الحجم -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -21,7 +22,6 @@
       --accent-1: #38bdf8;
       --accent-2: #a78bfa;
       --accent-3: #6ee7b7;
-      --gold: #fbbf24;
     }
 
     * {
@@ -183,6 +183,7 @@
       border-radius: 2rem;
       padding: 0.45rem 1.1rem;
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       font-size: 0.9rem;
       font-weight: 700;
       border: 1px solid rgba(56,189,248,0.30);
@@ -318,6 +319,9 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      /* تحسين الأداء: تخطي رسم البطاقات خارج الشاشة */
+      content-visibility: auto;
+      contain-intrinsic-size: 0 380px;
     }
     /* توهج علوي بلون البطاقة */
     .achievement-card::before {
@@ -346,6 +350,7 @@
       border-color: rgba(var(--c-rgb), 0.45);
       background: rgba(255, 255, 255, 0.075);
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(var(--c-rgb), 0.18), 0 1px 0 rgba(255,255,255,0.08) inset, 0 -1px 0 rgba(0,0,0,0.45) inset;
+      will-change: transform;
     }
     .achievement-card:hover::before { opacity: 1; }
     .achievement-card:hover::after { opacity: 1; }
@@ -417,6 +422,7 @@
       grid-template-columns: repeat(7, 1fr);
       gap: 0.25rem;
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
 
     .hours-item {
@@ -466,6 +472,7 @@
       z-index: 1;
       border-radius: 0 0.4rem 0.4rem 0;
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
 
     /* ===== زر الرابط ===== */
@@ -496,6 +503,7 @@
       text-decoration: none;
       width: 100%;
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
       font-family: inherit;
     }
@@ -618,9 +626,107 @@
       }
     }
 
+    /* ============================================================
+       تحسينات الأداء على الأجهزة اللمسية / الشاشات الصغيرة
+       ============================================================ */
+
+    /* 1) على الأجهزة اللمسية: تعطيل كل التأثيرات الثقيلة */
+    @media (hover: none) and (pointer: coarse) {
+
+      /* إيقاف حركة الخلفية وتقليل الضبابية */
+      .bg-aurora::before,
+      .bg-aurora::after {
+        animation: none;
+        filter: blur(60px);
+        opacity: 0.07;
+      }
+
+      /* إلغاء الزجاج الضبابي (الأثقل على الإطلاق) */
+      .glass-header,
+      .stat-card,
+      .achievement-card,
+      .hours-table,
+      .total-hours-badge,
+      .btn-open-link,
+      .team-badge {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      /* خلفيات معتمة بدل الشفافة */
+      .glass-header {
+        background: rgba(7, 12, 22, 0.97);
+      }
+      .stat-card,
+      .achievement-card {
+        background: #0a1018;
+      }
+
+      /* ظلال مبسطة */
+      .stat-card,
+      .achievement-card {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      }
+      .achievement-card:hover,
+      .stat-card:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+        transform: none;
+        background: #0a1018;
+      }
+
+      /* إلغاء الهالات الداخلية والحركات */
+      .achievement-card::after { display: none; }
+      .achievement-card:hover::before { opacity: 0.55; }
+      .achievement-card:hover .emoji-badge { transform: none; }
+
+      /* إلغاء transition */
+      .achievement-card,
+      .achievement-card .emoji-badge,
+      .stat-card,
+      .btn-open-link { transition: none; }
+
+      /* إلغاء text-shadow */
+      .card-title,
+      .hours-item .value { text-shadow: none; }
+
+      /* استبدال background-clip:text بألوان صلبة */
+      .brand-text-wrap h1,
+      .stat-value {
+        background: none;
+        -webkit-text-fill-color: currentColor;
+        color: #7dd3fc;
+      }
+
+      /* تقليل توهج الخطوط العلوية */
+      .stat-card::before,
+      .achievement-card::before {
+        opacity: 0.35;
+      }
+    }
+
+    /* 2) تحسين إضافي للشاشات الصغيرة جداً */
+    @media (max-width: 480px) {
+      .bg-aurora { background: var(--bg-1); }
+      .bg-aurora::before,
+      .bg-aurora::after { display: none; }
+
+      .achievement-card {
+        contain-intrinsic-size: 0 420px;
+      }
+
+      .hours-table {
+        background: rgba(255,255,255,0.02);
+      }
+    }
+
+    /* 3) دعم prefers-reduced-motion */
     @media (prefers-reduced-motion: reduce) {
-      .bg-aurora::before, .bg-aurora::after { animation: none; }
-      .achievement-card, .achievement-card .emoji-badge, .stat-card, .btn-open-link { transition: none; }
+      .bg-aurora::before,
+      .bg-aurora::after { animation: none; }
+      .achievement-card,
+      .achievement-card .emoji-badge,
+      .stat-card,
+      .btn-open-link { transition: none; }
     }
   </style>
 </head>
@@ -719,7 +825,7 @@
       id: "ach2",
       type: "دوري",
       title: "تحديث تحويلات فيلا23",
-      description: "رفع ملفات التحويلات البنكية لمشروع فيلا23 على صفحة التطبيق الخاصة به بشكل دوري، مع تحديث بياناتها من محادثة (حسابات فيلا23)، وذلك بدءًا من شهر يوليو.",
+      description: "رفع ملفات التحويلات البنكية لمشروع فيلا23 على صفحة التطبيق الخاصة به بشكل دوري، مع تحديث بياناتها من محادثة (حسابات فيلا23)، خلال شهري يوليو وأغسطس.",
       hoursMonths: { May: 0, Jun: 0, Jul: 7, Aug: 7, Sep: 4, Oct: 0, Nov: 2 },
       link: null,
       emoji: "♻️",
@@ -763,7 +869,7 @@
       title: "تطوير تطبيق الإيجارات السحابي الجديد",
       description: "الحمدلله تطبيق جديد سحابي بالكامل، يعمل على كل الأجهزة، ويوفر إمكانيات متقدمة في متابعة الإيجارات والمستأجرين أولا بأول، كان أغلب العمل عليه في مايو، وتمت إضافة قسم إحصائيات العمائر على حدة في يوليو.. وفي نوفمبر قمت بتحسينات في الواجهات والأداء، وتحسينات في معالجة البيانات.",
       hoursMonths: { May: 35, Jun: 0, Jul: 10, Aug: 0, Sep: 0, Oct: 0, Nov: 4 },
-      link: "https://engr-abdulrahman.github.io/Eyjar_App/",
+      link: "https://engr.github.io/Eyjar_App/",
       emoji: "💻",
       color: "#38bdf8"
     },
@@ -773,7 +879,7 @@
       title: "تصميم بروشور صرح قباء التجاري",
       description: "إعداد عرض تقديمي تفاعلي لمشروع صرح قباء، بتقنية HTML و CSS، في شهر مايو.",
       hoursMonths: { May: 15, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 0 },
-      link: "https://engr-abdulrahman.github.io/Works/",
+      link: "https://engr.github.io/Works/",
       emoji: "🏬",
       color: "#fbbf24"
     },
@@ -783,7 +889,7 @@
       title: "تصميم تطبيق ماليات فيلا 23",
       description: "عرض تحويلات فيلا 23 البنكية بشكل تفاعلي، مع الربط بملفات pdf للتحويلات البنكية (مايو)، ثم بعض التحسينات البرمجية عليه في يوليو.",
       hoursMonths: { May: 7, Jun: 0, Jul: 4, Aug: 0, Sep: 0, Oct: 0, Nov: 0 },
-      link: "https://engr-abdulrahman.github.io/Villa_23_Expenses/",
+      link: "https://engr.github.io/Villa_23_Expenses/",
       emoji: "💳",
       color: "#a78bfa"
     },
@@ -793,7 +899,7 @@
       title: "تطوير تطبيق متابعة مخالفات الأمانة",
       description: "في بدايات أغسطس طورت تطبيق لمتابعة حالة الاعتراضات على مخالفات الأمانة.",
       hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 7, Sep: 0, Oct: 0, Nov: 0 },
-      link: "https://engr-abdulrahman.github.io/Building_Viol/",
+      link: "https://engr.github.io/Building_Viol/",
       emoji: "🏛️",
       color: "#e879f9"
     },
@@ -803,7 +909,7 @@
       title: "تطوير تطبيق الاستعلام عن الإيجارات",
       description: "التطبيق قيد التطوير، سيكون بإذن الله منصة يستطيع كل مستأجر من خلالها رؤية بياناتهم، وحالة كل إيجار على حدة.",
       hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 6 },
-      link: "https://engr-abdulrahman.github.io/Eyjar_SAKANY/",
+      link: "https://engr.github.io/Eyjar_SAKANY/",
       emoji: "🔍",
       color: "#60a5fa"
     },
@@ -813,7 +919,7 @@
       title: "تطوير تطبيق تحليل تقييمات الفندق",
       description: "حيث يتم تحليل التعليقات الواردة على جوجل ماب، وعرضها بشكل تفاعلي، بحيث تساعد في متابعة التقييمات بشكل أسهل.. ومستقبلا سأضم موقع بوكينج للتطبيق.",
       hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 4 },
-      link: "https://engr-abdulrahman.github.io/HotelRevs/",
+      link: "https://engr.github.io/HotelRevs/",
       emoji: "⭐",
       color: "#facc15"
     },
@@ -823,7 +929,7 @@
       title: "تطوير تطبيق متابعة صيانة العمائر",
       description: "بحيث يكون تطبيق عليه بيانات زيارات العمائر وملاحظاتها، بحيث تسهل متابعة حالة مرافق العمائر بشكل دوري.",
       hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 5 },
-      link: "https://engr-abdulrahman.github.io/Maint_Eval/",
+      link: "https://engr.github.io/Maint_Eval/",
       emoji: "🔧",
       color: "#fbbf24"
     },
@@ -833,7 +939,7 @@
       title: "تطوير صفحة (تطبيقات سكني)",
       description: "بحيث تكون صفحة تجمع كل التطبيقات والصفحات الخاصة بالفندق في مكان واحد.",
       hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 3 },
-      link: "https://engr-abdulrahman.github.io/Apps_Center/",
+      link: "https://engr.github.io/Apps_Center/",
       emoji: "🗂️",
       color: "#818cf8"
     },
@@ -843,7 +949,7 @@
       title: "تطوير عرض لشاشة الاستقبال",
       description: "فكرة مقترحة لشاشة الاستقبال في الفندق، بحيث تعرض بث السنة النبوية ومواعيد الصلوات وكلمات ترحيبية بشكل أكثر تنسيقا.",
       hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 3 },
-      link: "https://engr-abdulrahman.github.io/Reception_Screen/",
+      link: "https://engr.github.io/Reception_Screen/",
       emoji: "🖥️",
       color: "#34d399"
     },
@@ -853,7 +959,7 @@
       title: "تطوير نموذج مقترح لعرض السعر",
       description: "نموذج مقترح لعرض السعر، وفي حال كونه مناسب، سيتم تحسينه مستقبلا ليضم معلومات أكثر وتفاصيل بخصوص عروض السعر المقدمة من الشركة.",
       hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 2 },
-      link: "https://engr-abdulrahman.github.io/Price_Offer/",
+      link: "https://engr.github.io/Price_Offer/",
       emoji: "📄",
       color: "#94a3b8"
     },
@@ -863,7 +969,7 @@
       title: "تطوير تطبيق لمتابعة المواعيد",
       description: "وذلك لمتابعة مواعيد الرخص والسجلات والتواريخ ذات الأهمية.",
       hoursMonths: { May: 0, Jun: 0, Jul: 0, Aug: 0, Sep: 0, Oct: 0, Nov: 3 },
-      link: "https://engr-abdulrahman.github.io/Expiry_Dates/",
+      link: "https://engr.github.io/Expiry_Dates/",
       emoji: "📅",
       color: "#c084fc"
     }
