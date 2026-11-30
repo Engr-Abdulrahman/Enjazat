@@ -754,7 +754,7 @@
         </svg>
       </div>
       <div class="brand-text-wrap">
-        <h1>🏗 سكني للمقاولات</h1>
+        <h1>سكني للمقاولات</h1>
         <p>لوحة المنجزات | م. عبدالرحمن</p>
       </div>
     </div>
@@ -1050,7 +1050,7 @@
           ${hoursHtml}
         </div>
         <div class="total-hours-badge">
-          📦 إجمالي الساعات: ${totalAchHours} ساعة
+          إجمالي الساعات: ${totalAchHours} ساعة
         </div>
         <div class="link-button">
           <button class="${buttonClass}"
@@ -1082,12 +1082,12 @@
     let html = '';
 
     if (routine.length) {
-      html += `<div class="section-title"><span class="section-icon">🔄</span> المنجزات الدورية <span class="section-icon">🔄</span></div>`;
+      html += `<div class="section-title"><span class="section-icon">🔄</span> الأعمال الدورية <span class="section-icon">🔄</span></div>`;
       html += routine.map(buildCard).join('');
     }
 
     if (dev.length) {
-      html += `<div class="section-title"><span class="section-icon">💻</span> المنجزات التطويرية <span class="section-icon">💻</span></div>`;
+      html += `<div class="section-title"><span class="section-icon">💻</span> الأعمال التطويرية <span class="section-icon">💻</span></div>`;
       html += dev.map(buildCard).join('');
     }
 
